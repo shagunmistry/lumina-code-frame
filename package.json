@@ -1,0 +1,63 @@
+{
+  "name": "lumina-code-frame",
+  "version": "1.0.0",
+  "description": "The React component that turns boring code blocks into beautiful, shareable, AI-enhanced windows. Powered by Gemini.",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "prepublishOnly": "npm run build",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "react",
+    "code",
+    "syntax-highlighting",
+    "code-frame",
+    "code-block",
+    "ai",
+    "gemini",
+    "typescript",
+    "motion",
+    "animation",
+    "tailwindcss",
+    "component",
+    "ui"
+  ],
+  "author": "Shagun Mistry",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shagunmistry/lumina-code-frame"
+  },
+  "bugs": {
+    "url": "https://github.com/shagunmistry/lumina-code-frame/issues"
+  },
+  "homepage": "https://github.com/shagunmistry/lumina-code-frame#readme",
+  "peerDependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwindcss": "^3.0.0"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0",
+    "lucide-react": "^0.454.0",
+    "motion": "^12.23.24",
+    "react-syntax-highlighter": "^15.5.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@types/react-syntax-highlighter": "^15.5.11",
+    "tailwindcss": "^3.4.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.3.0"
+  }
+}

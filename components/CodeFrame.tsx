@@ -48,6 +48,7 @@ export const CodeFrame: React.FC<CodeFrameProps> = ({
   const [copied, setCopied] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
+  const [showAIControls, setShowAIControls] = useState(false);
   const frameRef = useRef<HTMLDivElement>(null);
   const [geminiService, setGeminiService] = useState<GeminiService | null>(
     null
@@ -90,7 +91,7 @@ export const CodeFrame: React.FC<CodeFrameProps> = ({
         pixelRatio: 2,
         filter: filter,
       });
-      
+
       const link = document.createElement("a");
       link.download = `${title.replace(/\s+/g, "-").toLowerCase()}.png`;
       link.href = dataUrl;
@@ -126,7 +127,11 @@ export const CodeFrame: React.FC<CodeFrameProps> = ({
         if (onCodeChange) onCodeChange(cleanCode);
       }
     } catch (error) {
-      setAiMessage("Error processing request.");
+      setAiMessage(
+        `There was an error processing your request. Please try again.  Error: ${
+          (error as Error).message
+        }`
+      );
     } finally {
       setIsProcessing(false);
     }
@@ -134,13 +139,12 @@ export const CodeFrame: React.FC<CodeFrameProps> = ({
 
   return (
     <motion.div
-      ref={frameRef}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
       className={`relative ${paddingMap[padding]} rounded-3xl bg-gradient-to-br ${gradients[theme]} shadow-2xl transition-all duration-300`}
     >
-      <div className="relative rounded-xl overflow-hidden bg-dark-900/95 backdrop-blur-sm border border-white/10 shadow-2xl ring-1 ring-black/50">
+      <div ref={frameRef} className="relative rounded-xl overflow-hidden bg-dark-900/95 backdrop-blur-sm border border-white/10 shadow-2xl ring-1 ring-black/50">
         {/* Header / Window Controls */}
         <div className="flex items-center justify-between px-4 py-3 bg-white/5 border-b border-white/5">
           <div className="flex items-center gap-2">
@@ -153,6 +157,19 @@ export const CodeFrame: React.FC<CodeFrameProps> = ({
             <span>{title}</span>
           </div>
           <div className="flex gap-2">
+            {apiKey && (
+                <button
+                  onClick={() => setShowAIControls(!showAIControls)}
+                  className={`transition-colors ${
+                    showAIControls 
+                      ? "text-blue-400 hover:text-blue-300" 
+                      : "text-gray-400 hover:text-white"
+                  }`}
+                  title="Toggle AI Options"
+                >
+                  <Sparkles size={16} />
+                </button>
+            )}
             <button
               onClick={handleShare}
               disabled={isExporting}
@@ -215,10 +232,11 @@ export const CodeFrame: React.FC<CodeFrameProps> = ({
             </div>
           )}
 
-          {/* AI Overlay Controls - Appear on Hover */}
+          {/* AI Overlay Controls - Appear on Hover or when Toggled */}
           {apiKey && (
             <motion.div
               initial={{ opacity: 0 }}
+              animate={{ opacity: showAIControls ? 1 : undefined }}
               whileHover={{ opacity: 1 }}
               className="ai-controls absolute bottom-4 right-4 flex gap-2"
             >
@@ -289,12 +307,12 @@ export const CodeFrame: React.FC<CodeFrameProps> = ({
         {/* AI Message Area */}
         <AnimatePresence>
           {aiMessage && (
-              <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                className="ai-message border-t border-white/10 bg-white/5 px-4 py-3"
-              >
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              className="ai-message border-t border-white/10 bg-white/5 px-4 py-3"
+            >
               <div className="flex items-start gap-2 text-xs text-gray-300">
                 <Sparkles
                   size={14}

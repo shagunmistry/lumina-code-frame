@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { toPng } from "html-to-image";
 import {
   Copy,
   Check,
@@ -10,6 +11,7 @@ import {
   Bug,
   FileType,
   Lightbulb,
+  Share2,
 } from "lucide-react";
 import SyntaxHighlighter from "react-syntax-highlighter";
 import { atomOneDark } from "react-syntax-highlighter/dist/esm/styles/hljs";
@@ -45,6 +47,8 @@ export const CodeFrame: React.FC<CodeFrameProps> = ({
   const [code, setCode] = useState(initialCode);
   const [copied, setCopied] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [isExporting, setIsExporting] = useState(false);
+  const frameRef = useRef<HTMLDivElement>(null);
   const [geminiService, setGeminiService] = useState<GeminiService | null>(
     null
   );
@@ -64,6 +68,38 @@ export const CodeFrame: React.FC<CodeFrameProps> = ({
     navigator.clipboard.writeText(code);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleShare = async () => {
+    if (frameRef.current === null) {
+      return;
+    }
+
+    setIsExporting(true);
+    try {
+      // Filter out the AI controls from the screenshot
+      const filter = (node: HTMLElement) => {
+        const exclusionClasses = ["ai-controls", "ai-message"];
+        return !exclusionClasses.some((classname) =>
+          node.classList?.contains(classname)
+        );
+      };
+
+      const dataUrl = await toPng(frameRef.current, {
+        cacheBust: true,
+        pixelRatio: 2,
+        filter: filter,
+      });
+      
+      const link = document.createElement("a");
+      link.download = `${title.replace(/\s+/g, "-").toLowerCase()}.png`;
+      link.href = dataUrl;
+      link.click();
+    } catch (err) {
+      console.error("Failed to export image", err);
+    } finally {
+      setIsExporting(false);
+    }
   };
 
   const handleAIAction = async (action: AIActionType) => {
@@ -98,6 +134,7 @@ export const CodeFrame: React.FC<CodeFrameProps> = ({
 
   return (
     <motion.div
+      ref={frameRef}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
@@ -115,17 +152,31 @@ export const CodeFrame: React.FC<CodeFrameProps> = ({
             <Terminal size={12} />
             <span>{title}</span>
           </div>
-          <button
-            onClick={handleCopy}
-            className="text-gray-400 hover:text-white transition-colors"
-            title="Copy to clipboard"
-          >
-            {copied ? (
-              <Check size={16} className="text-green-400" />
-            ) : (
-              <Copy size={16} />
-            )}
-          </button>
+          <div className="flex gap-2">
+            <button
+              onClick={handleShare}
+              disabled={isExporting}
+              className="text-gray-400 hover:text-white transition-colors disabled:opacity-50"
+              title="Download as Image"
+            >
+              {isExporting ? (
+                <Loader2 size={16} className="animate-spin" />
+              ) : (
+                <Share2 size={16} />
+              )}
+            </button>
+            <button
+              onClick={handleCopy}
+              className="text-gray-400 hover:text-white transition-colors"
+              title="Copy to clipboard"
+            >
+              {copied ? (
+                <Check size={16} className="text-green-400" />
+              ) : (
+                <Copy size={16} />
+              )}
+            </button>
+          </div>
         </div>
 
         {/* Content */}
@@ -169,7 +220,7 @@ export const CodeFrame: React.FC<CodeFrameProps> = ({
             <motion.div
               initial={{ opacity: 0 }}
               whileHover={{ opacity: 1 }}
-              className="absolute bottom-4 right-4 flex gap-2"
+              className="ai-controls absolute bottom-4 right-4 flex gap-2"
             >
               <button
                 onClick={() => handleAIAction(AIActionType.REFACTOR)}
@@ -238,12 +289,12 @@ export const CodeFrame: React.FC<CodeFrameProps> = ({
         {/* AI Message Area */}
         <AnimatePresence>
           {aiMessage && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              className="border-t border-white/10 bg-white/5 px-4 py-3"
-            >
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                className="ai-message border-t border-white/10 bg-white/5 px-4 py-3"
+              >
               <div className="flex items-start gap-2 text-xs text-gray-300">
                 <Sparkles
                   size={14}

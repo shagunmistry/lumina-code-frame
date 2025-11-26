@@ -1,13 +1,11 @@
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import { GoogleGenAI } from "@google/genai";
 import { AIActionType } from "../types";
 
 export class GeminiService {
-  private genAI: GoogleGenerativeAI;
-  private model: any;
+  private client: GoogleGenAI;
 
   constructor(apiKey: string) {
-    this.genAI = new GoogleGenerativeAI(apiKey);
-    this.model = this.genAI.getGenerativeModel({ model: "gemini-pro" });
+    this.client = new GoogleGenAI({ apiKey });
   }
 
   async performActionOnCode(
@@ -25,14 +23,21 @@ export class GeminiService {
     const prompt = prompts[action];
 
     try {
-      const result = await this.model.generateContent(prompt);
-      const response = await result.response;
-      const text = response.text();
+      const response = await this.client.models.generateContent({
+        model: "gemini-2.5-pro",
+        contents: prompt,
+      });
+      
+      const text = response.text;
+
+      if (!text) {
+        throw new Error("No response text received from Gemini");
+      }
 
       return text;
     } catch (error) {
       console.error("Error calling Gemini API:", error);
-      throw new Error("Failed to process AI request");
+      throw new Error(error instanceof Error ? error.message : String(error));
     }
   }
 }

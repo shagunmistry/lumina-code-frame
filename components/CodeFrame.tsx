@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
+import { MarkdownRenderer } from "./MarkdownRenderer";
 import { motion, AnimatePresence } from "motion/react";
-import { toPng } from "html-to-image";
 import {
   Copy,
   Check,
@@ -11,7 +11,6 @@ import {
   Bug,
   FileType,
   Lightbulb,
-  Share2,
 } from "lucide-react";
 import SyntaxHighlighter from "react-syntax-highlighter";
 import { atomOneDark } from "react-syntax-highlighter/dist/esm/styles/hljs";
@@ -47,7 +46,6 @@ export const CodeFrame: React.FC<CodeFrameProps> = ({
   const [code, setCode] = useState(initialCode);
   const [copied, setCopied] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
-  const [isExporting, setIsExporting] = useState(false);
   const [showAIControls, setShowAIControls] = useState(false);
   const frameRef = useRef<HTMLDivElement>(null);
   const [geminiService, setGeminiService] = useState<GeminiService | null>(
@@ -69,38 +67,6 @@ export const CodeFrame: React.FC<CodeFrameProps> = ({
     navigator.clipboard.writeText(code);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
-  };
-
-  const handleShare = async () => {
-    if (frameRef.current === null) {
-      return;
-    }
-
-    setIsExporting(true);
-    try {
-      // Filter out the AI controls from the screenshot
-      const filter = (node: HTMLElement) => {
-        const exclusionClasses = ["ai-controls", "ai-message"];
-        return !exclusionClasses.some((classname) =>
-          node.classList?.contains(classname)
-        );
-      };
-
-      const dataUrl = await toPng(frameRef.current, {
-        cacheBust: true,
-        pixelRatio: 2,
-        filter: filter,
-      });
-
-      const link = document.createElement("a");
-      link.download = `${title.replace(/\s+/g, "-").toLowerCase()}.png`;
-      link.href = dataUrl;
-      link.click();
-    } catch (err) {
-      console.error("Failed to export image", err);
-    } finally {
-      setIsExporting(false);
-    }
   };
 
   const handleAIAction = async (action: AIActionType) => {
@@ -170,7 +136,7 @@ export const CodeFrame: React.FC<CodeFrameProps> = ({
                   <Sparkles size={16} />
                 </button>
             )}
-            <button
+            {/* <button
               onClick={handleShare}
               disabled={isExporting}
               className="text-gray-400 hover:text-white transition-colors disabled:opacity-50"
@@ -181,7 +147,7 @@ export const CodeFrame: React.FC<CodeFrameProps> = ({
               ) : (
                 <Share2 size={16} />
               )}
-            </button>
+            </button> */}
             <button
               onClick={handleCopy}
               className="text-gray-400 hover:text-white transition-colors"
@@ -313,12 +279,14 @@ export const CodeFrame: React.FC<CodeFrameProps> = ({
               exit={{ height: 0, opacity: 0 }}
               className="ai-message border-t border-white/10 bg-white/5 px-4 py-3"
             >
-              <div className="flex items-start gap-2 text-xs text-gray-300">
+              <div className="flex items-start gap-2 text-xs text-gray-300 w-full">
                 <Sparkles
                   size={14}
                   className="text-yellow-400 mt-0.5 shrink-0"
                 />
-                <p>{aiMessage}</p>
+                <div className="w-full overflow-hidden">
+                  <MarkdownRenderer content={aiMessage} />
+                </div>
               </div>
             </motion.div>
           )}

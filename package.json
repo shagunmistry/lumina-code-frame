@@ -1,6 +1,6 @@
 {
   "name": "lumina-code-frame",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "description": "The React component that turns boring code blocks into beautiful, shareable, AI-enhanced windows. Powered by Gemini.",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
@@ -47,7 +47,7 @@
     "tailwindcss": "^3.0.0"
   },
   "dependencies": {
-    "@google/generative-ai": "^0.21.0",
+    "@google/genai": "^1.30.0",
     "html-to-image": "^1.11.13",
     "lucide-react": "^0.454.0",
     "motion": "^12.23.24",

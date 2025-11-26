@@ -3,6 +3,7 @@ export enum AIActionType {
   ADD_TYPES = "add_types",
   FIX_BUGS = "fix_bugs",
   EXPLAIN = "explain",
+  SUGGEST = "suggest",
 }
 
 export type ThemeType = "neon" | "sunset" | "ocean" | "forest";

@@ -163,7 +163,7 @@ export default function Page() {
              <div className="space-y-6">
                 <p className="leading-relaxed">
                   Lumina isn't just a pretty face. By passing a Google Gemini <code className="bg-white/10 px-1.5 py-0.5 rounded text-white text-sm">apiKey</code>, 
-                  you unlock context-aware actions like <strong>Refactor</strong>, <strong>Add Types</strong>, and <strong>Explain</strong>.
+                  you unlock context-aware actions like <strong>Refactor</strong>, <strong>Add Types</strong>, <strong>Fix Bugs</strong>, <strong>Explain</strong>, and <strong>Suggest</strong>.
                 </p>
 
                 <div className="bg-blue-500/10 border border-blue-500/20 rounded-xl p-6">

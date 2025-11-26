@@ -1,6 +1,6 @@
 {
   "name": "lumina-code-frame",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "The React component that turns boring code blocks into beautiful, shareable, AI-enhanced windows. Powered by Gemini.",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
@@ -40,7 +40,7 @@
   "bugs": {
     "url": "https://github.com/shagunmistry/lumina-code-frame/issues"
   },
-  "homepage": "https://github.com/shagunmistry/lumina-code-frame#readme",
+  "homepage": "https://lumina.shagunmistry.com/",
   "peerDependencies": {
     "react": "^19.2.0",
     "react-dom": "^19.2.0",

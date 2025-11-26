@@ -9,6 +9,7 @@ import {
   Sparkles,
   Bug,
   FileType,
+  Lightbulb,
 } from "lucide-react";
 import SyntaxHighlighter from "react-syntax-highlighter";
 import { atomOneDark } from "react-syntax-highlighter/dist/esm/styles/hljs";
@@ -78,7 +79,7 @@ export const CodeFrame: React.FC<CodeFrameProps> = ({
     try {
       const result = await geminiService.performActionOnCode(code, action);
 
-      if (action === AIActionType.EXPLAIN) {
+      if (action === AIActionType.EXPLAIN || action === AIActionType.SUGGEST) {
         setAiMessage(result);
       } else {
         // Strip potential markdown code blocks from response if Gemini adds them despite prompt
@@ -193,6 +194,18 @@ export const CodeFrame: React.FC<CodeFrameProps> = ({
                   <FileType size={12} />
                 )}
                 Types
+              </button>
+              <button
+                onClick={() => handleAIAction(AIActionType.SUGGEST)}
+                disabled={isProcessing}
+                className="flex items-center gap-2 px-3 py-1.5 bg-yellow-600/20 hover:bg-yellow-600/40 text-yellow-200 text-xs rounded-lg border border-yellow-500/30 backdrop-blur-md transition-all"
+              >
+                {isProcessing ? (
+                  <Loader2 className="animate-spin" size={12} />
+                ) : (
+                  <Lightbulb size={12} />
+                )}
+                Suggest
               </button>
               <button
                 onClick={() => handleAIAction(AIActionType.FIX_BUGS)}

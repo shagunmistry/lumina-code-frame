@@ -5,6 +5,8 @@
 [![NPM Version](https://img.shields.io/npm/v/lumina-code-frame.svg)](https://www.npmjs.com/package/lumina-code-frame)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
+[**Live Demo**](https://lumina.shagunmistry.com/) | [Documentation](https://lumina.shagunmistry.com/) | [GitHub](https://github.com/shagunmistry/lumina-code-frame)
+
 ## Features
 
 - **Beautiful UI**: Stunning gradient themes with glass-morphic design

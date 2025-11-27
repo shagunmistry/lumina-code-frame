@@ -17,11 +17,17 @@ import { atomOneDark } from "react-syntax-highlighter/dist/esm/styles/hljs";
 import { CodeFrameProps, AIActionType } from "../types";
 import { GeminiService } from "../services/geminiService";
 
-const gradients = {
+const gradients: Record<string, string> = {
   neon: "from-pink-500 via-purple-500 to-cyan-500",
   sunset: "from-orange-500 via-red-500 to-yellow-500",
   ocean: "from-blue-600 via-teal-400 to-emerald-400",
   forest: "from-green-600 via-emerald-500 to-lime-500",
+
+  noir: "from-gray-900 via-black to-zinc-900",
+  graphite: "from-zinc-700 via-slate-700 to-gray-800",
+  midnight: "from-indigo-900 via-purple-900 to-slate-900",
+  warm: "from-stone-800 via-orange-900 to-stone-900",
+  bumblebee: "from-yellow-500 via-amber-500 to-yellow-600",
 };
 
 const paddingMap = {
@@ -35,7 +41,7 @@ export const CodeFrame: React.FC<CodeFrameProps> = ({
   code: initialCode,
   language = "typescript",
   title = "Untitled-1",
-  theme = "neon",
+  theme = "graphite",
   padding = "md",
   showLineNumbers = true,
   isEditable = false,
@@ -85,7 +91,6 @@ export const CodeFrame: React.FC<CodeFrameProps> = ({
       if (action === AIActionType.EXPLAIN || action === AIActionType.SUGGEST) {
         setAiMessage(result);
       } else {
-        // Strip potential markdown code blocks from response if Gemini adds them despite prompt
         const cleanCode = result
           .replace(/^```[a-z]*\n/, "")
           .replace(/\n```$/, "");
@@ -108,9 +113,16 @@ export const CodeFrame: React.FC<CodeFrameProps> = ({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className={`relative ${paddingMap[padding]} rounded-3xl bg-gradient-to-br ${gradients[theme]} shadow-2xl transition-all duration-300`}
+      className={`relative ${
+        paddingMap[padding]
+      } rounded-3xl bg-gradient-to-br ${
+        gradients[theme] || gradients.graphite
+      } shadow-2xl transition-all duration-300`}
     >
-      <div ref={frameRef} className="relative rounded-xl overflow-hidden bg-dark-900/95 backdrop-blur-sm border border-white/10 shadow-2xl ring-1 ring-black/50">
+      <div
+        ref={frameRef}
+        className="relative rounded-xl overflow-hidden bg-dark-900/95 backdrop-blur-sm border border-white/10 shadow-2xl ring-1 ring-black/50"
+      >
         {/* Header / Window Controls */}
         <div className="flex items-center justify-between px-4 py-3 bg-white/5 border-b border-white/5">
           <div className="flex items-center gap-2">
@@ -124,30 +136,18 @@ export const CodeFrame: React.FC<CodeFrameProps> = ({
           </div>
           <div className="flex gap-2">
             {apiKey && (
-                <button
-                  onClick={() => setShowAIControls(!showAIControls)}
-                  className={`transition-colors ${
-                    showAIControls 
-                      ? "text-blue-400 hover:text-blue-300" 
-                      : "text-gray-400 hover:text-white"
-                  }`}
-                  title="Toggle AI Options"
-                >
-                  <Sparkles size={16} />
-                </button>
+              <button
+                onClick={() => setShowAIControls(!showAIControls)}
+                className={`transition-colors ${
+                  showAIControls
+                    ? "text-blue-400 hover:text-blue-300"
+                    : "text-gray-400 hover:text-white"
+                }`}
+                title="Toggle AI Options"
+              >
+                <Sparkles size={16} />
+              </button>
             )}
-            {/* <button
-              onClick={handleShare}
-              disabled={isExporting}
-              className="text-gray-400 hover:text-white transition-colors disabled:opacity-50"
-              title="Download as Image"
-            >
-              {isExporting ? (
-                <Loader2 size={16} className="animate-spin" />
-              ) : (
-                <Share2 size={16} />
-              )}
-            </button> */}
             <button
               onClick={handleCopy}
               className="text-gray-400 hover:text-white transition-colors"
@@ -198,7 +198,7 @@ export const CodeFrame: React.FC<CodeFrameProps> = ({
             </div>
           )}
 
-          {/* AI Overlay Controls - Appear on Hover or when Toggled */}
+          {/* AI Overlay Controls */}
           {apiKey && (
             <motion.div
               initial={{ opacity: 0 }}

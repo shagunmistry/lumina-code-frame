@@ -89,7 +89,7 @@ function App() {
 | `code` | `string` | **required** | The source code to display |
 | `language` | `string` | `"typescript"` | Programming language for syntax highlighting |
 | `title` | `string` | `"Untitled-1"` | Filename shown in window header |
-| `theme` | `"neon" \| "sunset" \| "ocean" \| "forest"` | `"neon"` | Visual theme preset |
+| `theme` | `"neon" \| "sunset" \| "ocean" \| "forest" \| "noir" \| "graphite" \| "midnight" \| "warm" \| "bumblebee"` | `"graphite"` | Visual theme preset |
 | `padding` | `"sm" \| "md" \| "lg" \| "xl"` | `"md"` | Padding size around the frame |
 | `showLineNumbers` | `boolean` | `true` | Show line numbers in code display |
 | `isEditable` | `boolean` | `false` | Allow direct code editing |
@@ -99,27 +99,65 @@ function App() {
 
 ## Themes
 
-Lumina comes with 4 handcrafted gradient themes:
+Lumina comes with 9 handcrafted gradient themes:
 
-### Neon (default)
+### Vibrant Themes
+
+#### Neon
 ```tsx
 <CodeFrame code={code} theme="neon" />
 ```
+Pink, purple, and cyan gradient - perfect for modern, eye-catching displays.
 
-### Sunset
+#### Sunset
 ```tsx
 <CodeFrame code={code} theme="sunset" />
 ```
+Orange, red, and yellow gradient - warm and energetic.
 
-### Ocean
+#### Ocean
 ```tsx
 <CodeFrame code={code} theme="ocean" />
 ```
+Blue, teal, and emerald gradient - cool and professional.
 
-### Forest
+#### Forest
 ```tsx
 <CodeFrame code={code} theme="forest" />
 ```
+Green, emerald, and lime gradient - fresh and natural.
+
+#### Bumblebee
+```tsx
+<CodeFrame code={code} theme="bumblebee" />
+```
+Yellow and amber gradient - bright and cheerful.
+
+### Dark Themes
+
+#### Graphite (default)
+```tsx
+<CodeFrame code={code} theme="graphite" />
+```
+Zinc, slate, and gray gradient - sleek and professional.
+
+#### Noir
+```tsx
+<CodeFrame code={code} theme="noir" />
+```
+Gray, black, and zinc gradient - ultra-dark and minimal.
+
+#### Midnight
+```tsx
+<CodeFrame code={code} theme="midnight" />
+```
+Indigo, purple, and slate gradient - deep and mysterious.
+
+#### Warm
+```tsx
+<CodeFrame code={code} theme="warm" />
+```
+Stone, orange, and brown gradient - earthy and sophisticated.
 
 ## AI Integration
 

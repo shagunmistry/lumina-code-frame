@@ -39,3 +39,5 @@ pnpm-debug.log*
 .temp/
 .tmp/
 *.log
+
+local/

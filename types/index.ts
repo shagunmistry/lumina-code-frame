@@ -6,7 +6,16 @@ export enum AIActionType {
   SUGGEST = "suggest",
 }
 
-export type ThemeType = "neon" | "sunset" | "ocean" | "forest";
+export type ThemeType =
+  | "neon"
+  | "sunset"
+  | "ocean"
+  | "forest"
+  | "noir"
+  | "graphite"
+  | "midnight"
+  | "warm"
+  | "bumblebee";
 export type PaddingType = "sm" | "md" | "lg" | "xl";
 
 export interface CodeFrameProps {
